@@ -1,0 +1,74 @@
+name: vdns
+x-common: &common
+  image: vdns:demo
+  restart: unless-stopped
+  volumes:
+    - data:/data
+    - backups:/backups
+    - ./model:/model:ro
+    - ./video:/video:ro
+  environment: &env
+    MODEL: /model/YOLO26s-P2.pt
+    DEMO: ${DEMO:-1}
+    CONF: ${CONF:-0.72}
+    IMGSZ: ${IMGSZ:-2560}
+services:
+  web:
+    <<: *common
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-8443}:8443"
+    environment:
+      <<: *env
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin-demo}
+      ENGINEER_PASSWORD: ${ENGINEER_PASSWORD:-engineer-demo}
+      MANAGER_PASSWORD: ${MANAGER_PASSWORD:-manager-demo}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://vllm:8000/v1}
+      LLM_MODEL: ${LLM_MODEL:-Qwen/Qwen3-8B-AWQ}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_DISABLE_THINKING: ${LLM_DISABLE_THINKING:-1}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,ssl; urllib.request.urlopen('https://localhost:8443/health',context=ssl._create_unverified_context())"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  worker:
+    <<: *common
+    pull_policy: never
+    command: python worker.py
+    depends_on:
+      web:
+        condition: service_healthy
+  vllm:
+    profiles: [llm]
+    image: vllm/vllm-openai:v0.32.0
+    gpus: all
+    shm_size: 2gb
+    restart: unless-stopped
+    environment:
+      HF_HUB_DISABLE_XET: "1"
+      HF_HUB_DOWNLOAD_TIMEOUT: "120"
+      VLLM_NO_USAGE_STATS: "1"
+    command:
+      - ${LLM_MODEL:-Qwen/Qwen3-8B-AWQ}
+      - --gpu-memory-utilization
+      - "0.60"
+      - --max-model-len
+      - "4096"
+      - --max-num-seqs
+      - "2"
+      - --enforce-eager
+      - --generation-config
+      - vllm
+    volumes:
+      - huggingface:/root/.cache/huggingface
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15m
+volumes:
+  data:
+  backups:
+  huggingface:

@@ -1,0 +1,26 @@
+const paths={
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ building:'M4 21V5l11-3v19M15 9h5v12M2 21h20M8 8h3M8 12h3M8 16h3',
+ compare:'M10 4H4v16h6M14 4h6v16h-6M12 2v20',
+ doc:'M14 2H5v20h14V7zM14 2v6h5M9 12h6M9 16h6',
+ plus:'M12 5v14M5 12h14',minus:'M5 12h14',
+ down:'m6 9 6 6 6-6',next:'m9 6 6 6-6 6',prev:'m15 6-6 6 6 6',
+ right:'M4 12h16m-7-7 7 7-7 7',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ upload:'M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5',
+ exit:'M10 4H4v16h6M9 12h12m-5-5 5 5-5 5',
+ close:'M6 6l12 12M6 18 18 6',check:'m4 12 5 5L20 6',
+ calendar:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18',
+ video:'M3 5h13v14H3zM16 10l6-4v12l-6-4',
+ frame:'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M8 8h8v8H8z',
+ expand:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
+ eye:'M2 12Q12-4 22 12 12 28 2 12zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ play:'M6 4v16l14-8z',pause:'M8 5v14M16 5v14',
+ filter:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ box:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5M12 9v6m-3-3h6',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2',
+ list:'M9 6h12M9 12h12M9 18h12M3 6h2m-2 6h2m-2 6h2',
+ zoom:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10h6m-3-3v6',
+}
+export const icon=(name,size=18)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`
+export const logo=`<div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" fill="#5286ff"><path d="M2 10 18 1l16 9-6 3.5L18 8 8 13.5v11L2 28z"/><path d="M34 26 18 35 2 26l6-3.5 10 5.5 10-5.5v-11l6-3.5z"/><path fill="#a2c0ff" d="m11 15 7-4 7 4v7l-7 4-7-4z"/></svg>Контур</div>`

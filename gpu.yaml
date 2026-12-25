@@ -1,0 +1,8 @@
+services:
+  worker:
+    image: vdns:gpu
+    build:
+      context: .
+      args:
+        TORCH_FLAVOR: cu128
+    gpus: all

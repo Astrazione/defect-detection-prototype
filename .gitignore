@@ -1,0 +1,7 @@
+.check/
+__pycache__/
+.env
+backup/
+tmp*
+*.log
+video/

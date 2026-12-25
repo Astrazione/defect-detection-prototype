@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 620" fill="none">
+<defs>
+ <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#639dff" opacity=".18"/></pattern>
+ <pattern id="wall" width="64" height="62" patternUnits="userSpaceOnUse">
+ <path d="M1 62V0H64M0 6H64M9 62V6M0 58H64M55 58V6" stroke="#7db4ff" opacity=".66"/>
+ <path d="M13 52V16H49V52ZM31 16V52M13 26H49" stroke="#9dc8ff" fill="#173463"/>
+ <path d="M11 10H52V54" stroke="#659bde"/>
+ </pattern>
+</defs>
+<rect width="680" height="620" fill="url(#g)"/>
+<g transform="translate(390 88) skewY(24)">
+ <rect width="192" height="496" fill="#122c5b"/>
+ <rect width="192" height="496" fill="url(#wall)" stroke="#a5d1ff"/>
+ <path d="M-45 0H246M0-42V524M192-40V516" stroke="#639dff"/>
+</g>
+<g transform="translate(390 88) skewY(-24)">
+ <path d="M-394 0H45M-320-50V508M0-48V520M-360 246H26" stroke="#599bff"/>
+ <rect x="-320" width="320" height="496" fill="#224981"/>
+ <rect x="-320" width="320" height="496" fill="url(#wall)" stroke="#bddcff"/>
+ <path d="M-320-25H0m-325-5 10 10m310-10 10 10" stroke="#aacdff"/>
+ <rect x="-193" y="123" width="129" height="125" stroke="#78c7ff" fill="#3484ff" fill-opacity=".35"/>
+ <path d="M-193 146V123H-170M-87 123H-64V146M-193 225V248H-170M-87 248H-64V225" stroke="#effaff" stroke-width="4"/>
+ <circle cx="-128" cy="185" r="7" fill="#fcbd62"/>
+</g>
+<path d="M262 330 475 248H610" stroke="#fcbd62"/>
+<circle cx="610" cy="248" r="4" fill="#fcbd62"/>
+<path d="M594 212h32m-16-16v32M85 113h32m-16-16v32" stroke="#699cfa"/>
+</svg>
